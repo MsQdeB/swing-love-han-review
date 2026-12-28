@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing Love — hybrid mockup (current site + Han's accents)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=Baloo+2:wght@600;800&family=Averia+Sans+Libre:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── hybrid additions ─────────────────────────────── */
+:root{
+  --han-yellow:#EFB033;
+  --han-red:#9F231C;
+  --han-beige:#F3EFE8;
+  --han-display:'Baloo 2','iCiel Crocante',system-ui,sans-serif;
+  --han-body:'Averia Sans Libre',system-ui,sans-serif;
+}
+.mock-banner{position:fixed;top:0;left:0;right:0;z-index:400;background:#211D18;color:#EDE5D9;text-align:center;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
+body{padding-top:39px}
+.site-header{top:39px !important}
+.mock-banner b{color:var(--han-yellow)}
+
+/* yellow accent button */
+.btn--yellow{background:var(--han-yellow);border-color:var(--han-yellow);color:#211D18}
+.btn--yellow:hover{background:#211D18;border-color:#211D18;color:#EDE5D9}
+
+/* highlighter */
+.hl{background:linear-gradient(transparent 58%, rgba(239,176,51,.85) 58%);padding:0 .06em}
+
+/* script logo as a stamp in the hero */
+.hero-stamp{position:absolute;right:42px;bottom:60px;width:168px;transform:rotate(-6deg);
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.35));opacity:.96;z-index:2}
+@media(max-width:900px){.hero-stamp{display:none}}
+
+/* palette legend */
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.pal .sw{border-radius:14px;padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;
+  font-size:12px;line-height:1.35;border:1px solid var(--line-soft)}
+.pal .sw code{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.pal .sw b{font-size:13px}
+
+/* social tile mocks (Han's system at home) */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.tile{aspect-ratio:1/1;border-radius:8px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;
+  font-family:var(--han-body);position:relative;overflow:hidden}
+.tile .t-logo{width:96px}
+.tile h4{font-family:var(--han-display);font-weight:800;font-size:clamp(20px,2.2vw,30px);line-height:1;margin:0}
+.tile p{margin:0;font-size:13.5px;line-height:1.35}
+.tile.y{background:var(--han-yellow);color:#211D18}
+.tile.r{background:var(--han-red);color:#fff}
+.tile.b{background:var(--han-beige);color:#211D18;border:1px solid #e0d8ca}
+.tile .pill{display:inline-block;background:#211D18;color:#F3EFE8;border-radius:100px;padding:6px 12px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+
+/* sticker + tag */
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;align-items:center}
+.prop{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:16px;padding:26px;text-align:center}
+.prop small{display:block;margin-top:14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.sticker{width:150px;height:150px;border-radius:50%;background:var(--han-yellow);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -18px rgba(33,29,24,.7)}
+.sticker img{width:104px;filter:brightness(0) saturate(0)}
+.tag{display:inline-block;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:16px 22px}
+.tag img{width:118px;margin:0 auto}
+.tag .row{display:flex;justify-content:space-between;gap:26px;margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.seal{width:120px;height:120px;border-radius:50%;border:2px solid var(--han-red);color:var(--han-red);display:inline-flex;align-items:center;justify-content:center;font-family:var(--han-display);font-weight:800;font-size:16px;line-height:1.05;text-align:center;transform:rotate(-8deg)}
+
+/* signature */
+.signature{display:flex;align-items:center;gap:14px}
+.signature img{height:54px;width:auto}
+.signature span{font-family:var(--display);font-style:italic;font-size:19px;color:var(--ink-soft)}
+
+/* checklist */
+.checklist{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.checklist li{border-bottom:1px solid var(--line);padding:13px 0;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-soft)}
+.checklist input{margin-top:5px;accent-color:var(--han-red)}
+
+@media(max-width:900px){
+  .pal{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr}
+  .props{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="home">
+
+<div class="mock-banner">Hybrid mockup · current site + <b>Han's colours, logo and type</b> used only where they fit · for the call</div>
+
+<header class="site-header is-solid" id="header">
+  <a class="brand" href="#"index.html">Swing Love<small>Việt Nam</small></a>
+  <nav class="nav">
+    <a href="#"shoes.html">Swing &amp; Dance</a>
+    <a href="#"bespoke.html">Atelier</a>
+    <a href="#"craft.html">Craft</a>
+    <a href="#"story.html">Our Story</a>
+    <a href="#"journal.html">Journal</a>
+    <a class="nav-cta" href="#"fitting.html">Book a fitting</a>
+  </nav>
+  <a class="menu-toggle" href="#"shoes.html">Menu</a>
+</header>
+
+<!-- HERO — current look, one yellow highlight, script stamp -->
+<section class="hero" style="margin-top:0">
+  <div class="hero__bg">
+    <img src="https://cdn.shopify.com/s/files/1/0304/1863/2835/files/need_a_name_brocade_leather_Swing_Love_shoes.jpg?v=1740181401" alt="A hand-lasted leather shoe from Swing Love">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow">Made by hand in Việt Nam</span>
+    <h1>Made by hand, <span class="hl">one pair at a time</span>.</h1>
+    <p class="hero__sub">Leather shoes for the dance floor, and for the street. Everything is made after you order it — nothing waits on a shelf.</p>
+    <div class="hero__actions">
+      <a class="btn btn--light" href="#"shoes.html">Swing &amp; Dance</a>
+      <a class="btn btn--yellow" href="#"bespoke.html">Swing Love Atelier</a>
+    </div>
+  </div>
+  <img class="hero-stamp" src="logo-primary.png" alt="Swing Love script logo">
+  <div class="hero__scroll">Scroll</div>
+</section>
+
+<!-- 1. PALETTE: how her colours map onto the site -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where her colours go</span>
+      <h2>Not a repaint — four accents.</h2>
+      <p>Han's beige is almost the same as our paper. That leaves three colours to place on purpose.</p>
+    </div>
+    <div class="pal">
+      <div class="sw" style="background:#EFB033;color:#211D18">
+        <b>Yellow</b><code>#EFB033</code>
+        <span>Highlighter on a headline, one button, stickers, campaign tiles. Never body text — it fails contrast on white.</span>
+      </div>
+      <div class="sw" style="background:#9F231C;color:#fff">
+        <b>Deep red</b><code>#9F231C</code>
+        <span>Links, small labels, the seal, the button on the Atelier. A stronger accent than our terracotta — use sparingly.</span>
+      </div>
+      <div class="sw" style="background:#F3EFE8;color:#211D18">
+        <b>Beige</b><code>#F3EFE8</code>
+        <span>Already our base. We use <code>#F5F0E8</code> — they are near-identical; pick one and keep it.</span>
+      </div>
+      <div class="sw" style="background:#fff;color:#211D18">
+        <b>White</b><code>#FFFFFF</code>
+        <span>Cards, text on red, lots of it. Space is what makes the yellow feel expensive rather than loud.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SOCIAL TILES -->
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where her system shines</span>
+      <h2>Instagram, stickers, campaign.</h2>
+      <p>This is the native home of Han's identity: bold, playful, colourful. On social it looks like nobody else; on the website it would look like a dance studio.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile y">
+        <img class="t-logo" src="logo-primary.png" alt="">
+        <div>
+          <h4>New colour.<br>Same hands.</h4>
+          <span class="pill">Swing &amp; Dance</span>
+        </div>
+      </div>
+      <div class="tile r">
+        <p style="font-family:var(--han-display);font-weight:800;font-size:22px;line-height:1.05">“Putting them on felt like wrapping my feet in a hug.”</p>
+        <div>
+          <img class="t-logo" src="logo-primary.png" alt="">
+        </div>
+      </div>
+      <div class="tile b">
+        <img class="t-logo" src="logo-secondary.png" alt="">
+        <div>
+          <h4>Meet Ái.</h4>
+          <p style="margin-top:8px">The workshop's little spirit — drawn by Han.</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:18px">Headline type here is Baloo 2 — a stand-in for iCiel Crocante, which we don't have licensed.</p>
+  </div>
+</section>
+
+<!-- 3. STICKER / TAG / SEAL -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where the script logo works</span>
+      <h2>Small things you can hold.</h2>
+      <p>The brush script is perfect on a sticker, a shoe box seal, or a tag — not on a favicon, not on a sole stamp, not at 24px.</p>
+    </div>
+    <div class="props">
+      <div class="prop">
+        <div class="sticker"><img src="logo-primary.png" alt="Swing Love sticker"></div>
+        <small>Round sticker · 60&nbsp;mm</small>
+      </div>
+      <div class="prop">
+        <div class="tag">
+          <img src="logo-primary.png" alt="Swing Love tag">
+          <div class="row"><span>The Savoy</span><span>Size 39</span></div>
+        </div>
+        <small>Hang tag · front — yellow on white is too faint; needs a one-colour version</small>
+      </div>
+      <div class="prop">
+        <div class="seal">Swing<br>Love</div>
+        <small>Box seal · deep red</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SIGNATURE -->
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__media reveal">
+        <img src="https://cdn.shopify.com/s/files/1/0304/1863/2835/products/SwingLoveChiengspecialcollection.jpg?v=1655443920" alt="A Swing Love shoe">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Signature</span>
+        <h2>Signed, like a maker.</h2>
+        <p>Our founder's name is the brand's most human asset. A small script logo after the story — like signing a letter — is the most elegant place to use Han's lettering on the site.</p>
+        <div class="signature">
+          <img src="logo-secondary.png" alt="Swing Love">
+          <span>— Châu, Swing Love</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEEDBACK FOR HAN -->
+<section class="section">
+  <div class="wrap--narrow">
+    <span class="eyebrow">Before the call</span>
+    <h2 style="margin:10px 0 8px">Questions to ask Han</h2>
+    <p style="color:var(--ink-soft);max-width:60ch">Tick these off together. Each is something her guideline doesn't answer yet.</p>
+    <ul class="checklist">
+      <li><input type="checkbox"><span>Can the script logo be made in <b>one colour</b> (ink / deep red) and <b>simplified</b> so it reads at 24px?</span></li>
+      <li><input type="checkbox"><span>Clear space, minimum size, and misuse — not in the deck yet.</span></li>
+      <li><input type="checkbox"><span><b>CMYK / Pantone</b> values. Only HEX is given; packaging can't be printed from it.</span></li>
+      <li><input type="checkbox"><span>A <b>"Swing Love Atelier"</b> lockup for the made-to-measure line.</span></li>
+      <li><input type="checkbox"><span>Where do <b>êm ái</b> and <b>Ái</b> sit in the system? (The basket mark hints at Ái.)</span></li>
+      <li><input type="checkbox"><span>Type licence for <b>iCiel Crocante</b> — web, social, print.</span></li>
+      <li><input type="checkbox"><span>Social templates — the agenda lists a Social Media section but the deck has no pages for it.</span></li>
+      <li><input type="checkbox"><span>Photography direction — colours are given, but not what the photos should look like.</span></li>
+      <li><input type="checkbox"><span>Is the yellow for social only? We'd keep it off body text and the website header.</span></li>
+      <li><input type="checkbox"><span>One signature colour for buttons? Today we have terracotta; her answer is deep red — pick one.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- footer as current -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#"index.html">Swing Love<small>Việt Nam</small></a>
+        <p style="margin-top:20px;max-width:34ch;font-size:14px">Made by hand, in small numbers, for people who care how a shoe is made. Every step matters.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="#"shoes.html">Swing &amp; Dance</a>
+        <a href="#"bespoke.html">Swing Love Atelier</a>
+        <a href="#"care.html">Care &amp; repair</a>
+        <a href="#"shoes.html">Gift cards</a>
+      </div>
+      <div>
+        <h5>House</h5>
+        <a href="#"story.html">Our story</a>
+        <a href="#"craft.html">The workshop</a>
+        <a href="#"looked-after.html">Looked after</a>
+        <a href="#"fitting.html">Fittings</a>
+        <a href="#"recraft.html">Recraft &amp; resole</a>
+        <a href="#"friends.html">Friends</a>
+      </div>
+      <div>
+        <h5>Help</h5>
+        <a href="#"bespoke.html">How to order</a>
+        <a href="#"size.html">Size &amp; fit</a>
+        <a href="#"faq.html">FAQ</a>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Swing Love · hybrid mockup, not final</span>
+      <span>Instagram · Facebook · YouTube</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

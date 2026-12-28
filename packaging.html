@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing Love — packaging sheet (Han's palette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Averia+Sans+Libre:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#EFB033; --red:#9F231C; --beige:#F3EFE8; --ink:#211D18; --white:#fff;
+  --display:'Baloo 2','iCiel Crocante',system-ui,sans-serif;
+  --body:'Averia Sans Libre',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e7e1d6;color:var(--ink);font-family:var(--body);line-height:1.5}
+img{display:block;max-width:100%}
+.banner{background:var(--ink);color:#EDE5D9;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
+.banner b{color:var(--yellow)}
+.wrap{max-width:1140px;margin:0 auto;padding:34px 26px 60px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1;margin:22px 0 8px}
+.lead{max-width:60ch;font-size:17px;color:#5c5348;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.card{background:var(--white);border:1px solid #ddd5c7;border-radius:16px;padding:26px}
+.card h3{font-family:var(--display);font-weight:700;font-size:19px;margin:0 0 4px}
+.spec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a7f70;margin:0 0 18px}
+.stage{display:flex;align-items:center;justify-content:center;min-height:250px;background:#f6f2ea;border-radius:10px;padding:24px}
+.label{margin:12px 0 0;font-size:12.5px;color:#8a7f70}
+
+/* box lid */
+.box-lid{width:100%;aspect-ratio:16/10;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px -26px rgba(33,29,24,.7)}
+.box-lid img{width:44%}
+
+/* box side */
+.box-side{width:100%;height:120px;background:var(--yellow);border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.box-side .txt{font-family:var(--display);font-weight:800;font-size:20px;color:var(--red);line-height:1.05}
+.box-side .small{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+
+/* tag */
+.tag{position:relative;background:var(--beige);border-radius:6px;padding:26px 26px 20px;width:230px;border:1px solid #e0d8ca}
+.tag::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#d8cfbe;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.tag img{width:120px;margin:8px auto 12px}
+.tag .row{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+
+/* stickers */
+.stickers{display:flex;gap:22px;align-items:center;justify-content:center}
+.stk{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -18px rgba(33,29,24,.8)}
+.stk.y{background:var(--yellow)}
+.stk.r{background:var(--red)}
+.stk img{width:86px}
+.stk.red{background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:15px;text-align:center;line-height:1.05}
+
+/* card */
+.care{background:var(--beige);border-radius:8px;padding:24px;width:260px;border:1px solid #e0d8ca;text-align:center}
+.care img{width:110px;margin:0 auto 12px}
+.care p{font-size:12.5px;color:#5c5348;margin:0 0 10px;line-height:1.45}
+.care .sig{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+
+/* bag */
+.bag{width:230px;height:290px;background:var(--beige);border-radius:6px 6px 10px 10px;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #e0d8ca;box-shadow:0 18px 40px -28px rgba(33,29,24,.7)}
+.bag::before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:110px;height:46px;border:7px solid #d8cfbe;border-bottom:0;border-radius:60px 60px 0 0}
+.bag img{width:130px}
+
+/* seal */
+.seal{width:150px;height:150px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-weight:800;font-size:17px;line-height:1.05;transform:rotate(-7deg);padding:16px}
+
+.notes{background:var(--ink);color:#EDE5D9;border-radius:16px;padding:30px;margin-top:34px}
+.notes h2{font-family:var(--display);font-weight:800;font-size:24px;margin:0 0 12px;color:var(--yellow)}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin-bottom:8px;font-size:15.5px;color:#e4dccb}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="banner">Packaging sheet · <b>Han's palette</b> applied to box, tag, bag, sticker, card · mockup, not final</div>
+
+<div class="wrap">
+  <h1>What Han's identity looks like in the hand.</h1>
+  <p class="lead">Her colours and script logo suit physical objects better than they suit a website. Six props, using the same four colours — and the fixes we'd ask her for.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Box lid</h3>
+      <p class="spec">Deep red · yellow script · 300 × 190 mm</p>
+      <div class="stage"><div class="box-lid"><img src="logo-primary.png" alt="Swing Love"></div></div>
+      <p class="label">Yellow script on deep red works — high contrast, bold, unmistakably Han.</p>
+    </div>
+
+    <div class="card">
+      <h3>Box side</h3>
+      <p class="spec">Yellow band · deep red type · 70 mm</p>
+      <div class="stage"><div class="box-side"><span class="txt">Made by hand<br>in Việt Nam</span><span class="small">Swing &amp; Dance<br>Made to order</span></div></div>
+      <p class="label">The yellow delivers the "fun" here; the red type keeps it readable.</p>
+    </div>
+
+    <div class="card">
+      <h3>Hang tag</h3>
+      <p class="spec">Beige stock · deep red logo · 55 × 90 mm</p>
+      <div class="stage">
+        <div class="tag">
+          <img src="logo-red.png" alt="Swing Love">
+          <div class="row"><span>The Savoy</span><span>Size 39</span></div>
+        </div>
+      </div>
+      <p class="label">Needs the <strong>one-colour red version</strong> — the yellow script disappears on light stock.</p>
+    </div>
+
+    <div class="card">
+      <h3>Stickers</h3>
+      <p class="spec">Ø 60 mm · yellow &amp; deep red</p>
+      <div class="stage">
+        <div class="stickers">
+          <div class="stk y"><img src="logo-ink.png" alt=""></div>
+          <div class="stk red">Swing<br>Love</div>
+        </div>
+      </div>
+      <p class="label">Two versions: ink script on yellow; wordmark in cream on deep red (yes, a second mark is needed).</p>
+    </div>
+
+    <div class="card">
+      <h3>Care card</h3>
+      <p class="spec">A6 · beige · deep red</p>
+      <div class="stage">
+        <div class="care">
+          <img src="logo-red.png" alt="">
+          <p>Made by hand in Việt Nam. Feed the leather, rest the shoes, and let a cobbler replace the sole when it wears.</p>
+          <span class="sig">— Châu, Swing Love</span>
+        </div>
+      </div>
+      <p class="label">The card is where the brand's voice meets Han's mark — small and warm.</p>
+    </div>
+
+    <div class="card">
+      <h3>Shoe bag</h3>
+      <p class="spec">Upcycled cloth · beige · deep red print</p>
+      <div class="stage"><div class="bag"><img src="logo-red.png" alt=""></div></div>
+      <p class="label">Red script printed on the bag; good contrast on a light cloth.</p>
+    </div>
+
+  </div>
+
+  <div class="notes">
+    <h2>What Han still needs to supply for print</h2>
+    <ul>
+      <li><strong>One-colour versions</strong> of the script logo — ink and deep red. (Yellow fails on white and on beige.)</li>
+      <li><strong>A wordmark</strong> for places the script can't go: stickers, seals, the sole, the label.</li>
+      <li><strong>CMYK / Pantone</strong> for yellow and red — only HEX was given; the printer needs a spec.</li>
+      <li><strong>Dielines</strong> for box, tag and bag — we can source these from the supplier.</li>
+      <li><strong>Size of the script</strong>: it works at 60–120px on a box, not at 24px. Ask for a simplified mark.</li>
+      <li><strong>Where the beige lands</strong> — her <code>#F3EFE8</code> vs our <code>#F5F0E8</code>. Pick one, with a paper stock name.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
